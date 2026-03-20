@@ -126,31 +126,12 @@ public class ServiciosUsuario {
 
     public List<Usuario> usuariosHabilitadosConAccesoMayorA(long N) {
         List<Usuario> resultado = new ArrayList<>();
-
-        for (Usuario usuario : this.usuarios) {
-
-            
-            if (usuario.isHabilitado()) {
-
-               long totalMillis = 0;
-
-                
-               for (Acceso acceso : usuario.getAccesos()) {
-                long entrada = acceso.getEntrada().getTime();
-                long salida = acceso.getSalida().getTime();
-
-                totalMillis += (salida - entrada);
-               }
-
-               
-               long totalMinutos = totalMillis / (1000 * 60);
-
-               if (totalMinutos > N) {
-                  resultado.add(usuario);
-               }
+        for (Usuario usuario : usuarios) {
+            if (usuario.isHabilitado() && usuario.totalMinutosAccesos() > N) {
+            resultado.add(usuario);
             }
         }
-
+       
         return resultado;
     }
 

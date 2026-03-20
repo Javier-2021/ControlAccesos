@@ -7,5 +7,10 @@ import lombok.Data;
 public class Acceso {
     private Timestamp entrada;
     private Timestamp salida;
+
+
+    public long duracionEnMinutos() {
+        return (salida.getTime() - entrada.getTime()) / (1000 * 60);
+    }
 }
 
