@@ -10,6 +10,17 @@ public class Usuario {
     private String apellido;
     private boolean habilitado;
     private List<Acceso> accesos;
+
+
+    public long totalMinutosAccesos() {
+        long total = 0;
+        for (Acceso acceso : accesos) {
+            total += acceso.duracionEnMinutos();
+        }
+      return total;
+    } 
+
+
 }
 
 
